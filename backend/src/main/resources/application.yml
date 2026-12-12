@@ -9,6 +9,12 @@ spring:
     username: ${POSTGRES_USER:facilityops_user}
     password: ${POSTGRES_PASSWORD:facilityops_dev_pass}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+      connection-timeout: 15000
+      idle-timeout: 300000
+      max-lifetime: 600000
   jpa:
     hibernate:
       ddl-auto: validate

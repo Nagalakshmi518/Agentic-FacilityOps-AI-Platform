@@ -33,3 +33,5 @@ frontend/.vite/
 Thumbs.db
 logs/
 *.log
+.neon
+node_modules/
