@@ -1,0 +1,96 @@
+{
+  "agent": "maintenance",
+  "source_name": "AI4I 2020 Predictive Maintenance Dataset (UCI ID 601)",
+  "source_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+  "download_url": "https://archive.ics.uci.edu/static/public/601/data.csv",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)",
+  "download_status": "SUCCESS",
+  "raw_file": "maintenance\\raw\\ai4i2020_raw.csv",
+  "cleaned_file": "maintenance\\cleaned\\ai4i2020_cleaned.csv",
+  "raw_shape": [
+    10000,
+    14
+  ],
+  "raw_dtypes": {
+    "UID": "int64",
+    "Product ID": "str",
+    "Type": "str",
+    "Air temperature": "float64",
+    "Process temperature": "float64",
+    "Rotational speed": "int64",
+    "Torque": "float64",
+    "Tool wear": "int64",
+    "Machine failure": "int64",
+    "TWF": "int64",
+    "HDF": "int64",
+    "PWF": "int64",
+    "OSF": "int64",
+    "RNF": "int64"
+  },
+  "raw_issues": {
+    "nan_per_column": {
+      "UID": 0,
+      "Product ID": 0,
+      "Type": 0,
+      "Air temperature": 0,
+      "Process temperature": 0,
+      "Rotational speed": 0,
+      "Torque": 0,
+      "Tool wear": 0,
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    "exact_duplicate_rows": 0,
+    "leakage_columns_removed": [
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "identifier_columns_removed": [
+      "UID",
+      "Product ID"
+    ],
+    "note": "Removed 5 binary failure-mode sub-flags (TWF/HDF/PWF/OSF/RNF) that directly encode Machine failure, plus UID/Product ID."
+  },
+  "cleaned_shape": [
+    10000,
+    10
+  ],
+  "class_distribution": {
+    "0": 9661,
+    "1": 339
+  },
+  "split_strategy": "Stratified 70/15/15 split on machine_failure (random_state=42).",
+  "splits": {
+    "train_rows": 7000,
+    "val_rows": 1500,
+    "test_rows": 1500,
+    "train_positive_rate": 0.0339,
+    "val_positive_rate": 0.034,
+    "test_positive_rate": 0.034
+  },
+  "leakage_prevention": [
+    "Dropped TWF, HDF, PWF, OSF, RNF failure sub-flags that directly reveal the target.",
+    "Dropped UID and Product ID identifiers to prevent row-ID memorization.",
+    "No global scaling or resampling performed prior to train/val/test split."
+  ],
+  "domain_suitability": "PARTIAL / BENCHMARK PROXY: AI4I 2020 is a synthetic industrial milling dataset (rotational speed, torque, tool wear) without vibration (mm/s), refrigerant pressure, or explicit Remaining Useful Life (RUL) labels. It is valid for tabular binary failure classification and thermal/wear anomaly learning, but HVAC chiller vibration/RUL predictions require facility equipment telemetry.",
+  "columns": {
+    "product_quality_tier": "Encoded asset quality variant (L=0, M=1, H=2).",
+    "air_temp_c": "Ambient air temperature converted from Kelvin to Celsius.",
+    "process_temp_c": "Process temperature converted from Kelvin to Celsius.",
+    "temp_delta_c": "Thermal gradient (process_temp_c - air_temp_c).",
+    "rotational_speed_rpm": "Shaft rotational speed (rpm).",
+    "torque_nm": "Mechanical torque (Nm).",
+    "tool_wear_min": "Cumulative wear minutes (proxy for runtime degradation).",
+    "mechanical_power_w": "Derived mechanical power = torque * angular velocity (W).",
+    "machine_failure": "Target binary label (1 = failure, 0 = normal).",
+    "data_origin": "Provenance tag (UCI_PUBLIC_AI4I2020)."
+  }
+}

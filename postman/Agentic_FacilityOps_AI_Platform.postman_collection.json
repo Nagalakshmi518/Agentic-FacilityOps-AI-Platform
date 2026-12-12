@@ -1,0 +1,403 @@
+{
+  "info": {
+    "_postman_id": "f8f2d8c0-9d6a-4d7c-9c52-202612120001",
+    "name": "Agentic FacilityOps AI Platform E2E",
+    "description": "End-to-end verification suite covering Authentication, RBAC, Spring Boot APIs, FastAPI 5 ML Agents, Central Orchestration, Alerts, and CSV/PDF Reporting.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Auth & RBAC",
+      "item": [
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Admin login 200 OK', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.expect(body.data.accessToken).to.be.a('string');",
+                  "pm.environment.set('jwtToken', body.data.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{adminUsername}}\",\"password\":\"{{adminPassword}}\"}"
+            },
+            "url": "{{backendUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Viewer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Viewer login 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('viewerToken', pm.response.json().data.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{viewerUsername}}\",\"password\":\"{{viewerPassword}}\"}"
+            },
+            "url": "{{backendUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "RBAC - Viewer Denied Users Directory",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Viewer denied GET /users', () => pm.response.to.have.status(403));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{viewerToken}}" }],
+            "url": "{{backendUrl}}/users"
+          }
+        },
+        {
+          "name": "Auth - Admin Profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Profile 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().data.role).to.eql('ADMIN');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Core Facilities & Domain CRUD",
+      "item": [
+        {
+          "name": "List Facilities",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Facilities 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().data.items.length).to.be.above(0);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/facilities"
+          }
+        },
+        {
+          "name": "Ingest & Analyze Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Energy analyze 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().data.reading).to.be.an('object');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facilityId\":\"{{facilityId}}\",\"assetId\":\"{{assetId}}\",\"zoneName\":\"Central HVAC Plant\",\"consumptionKwh\":252.5,\"peakDemandKw\":268.0,\"waterM3\":31.4,\"hvacKwh\":172.0,\"powerFactor\":0.89,\"outdoorTempC\":32.5}"
+            },
+            "url": "{{backendUrl}}/energy"
+          }
+        },
+        {
+          "name": "Analyze Maintenance Telemetry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Maintenance analyze 200 OK', () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facilityId\":\"{{facilityId}}\",\"assetId\":\"{{assetId}}\",\"maintenanceType\":\"PREDICTIVE\",\"vibrationMmS\":7.6,\"airTempC\":29.0,\"temperatureC\":64.0,\"pressureBar\":8.7,\"rotationalSpeedRpm\":1410,\"torqueNm\":51.0,\"toolWearMin\":195,\"runtimeHours\":6200}"
+            },
+            "url": "{{backendUrl}}/maintenance/analyze"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. FastAPI ML Agents",
+      "item": [
+        {
+          "name": "ML Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('ML Health UP', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().models_loaded).to.eql(true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{mlUrl}}/ml/v1/health" }
+        },
+        {
+          "name": "Energy Agent Analyze",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facility_id\":\"{{facilityId}}\",\"zone_name\":\"Central HVAC Plant\",\"consumption_kwh\":268.0,\"expected_baseline_kwh\":120.0,\"lag_1h_kwh\":122.0,\"rolling_3h_mean_kwh\":120.0,\"reactive_power_kvar\":0.85,\"avg_voltage_v\":212.0,\"power_factor\":0.84,\"hvac_kwh\":215.0,\"water_m3\":24.0,\"expected_water_m3\":12.0,\"hour_of_day\":2,\"occupancy_count\":1}"
+            },
+            "url": "{{mlUrl}}/energy/analyze"
+          }
+        },
+        {
+          "name": "Maintenance Agent Analyze",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"equipment_id\":\"{{assetId}}\",\"asset_tag\":\"CHILLER-01\",\"equipment_type\":\"HVAC_CHILLER\",\"product_quality_tier\":0,\"air_temp_c\":30.2,\"process_temp_c\":38.1,\"rotational_speed_rpm\":1290,\"torque_nm\":66.5,\"tool_wear_min\":230}"
+            },
+            "url": "{{mlUrl}}/maintenance/analyze"
+          }
+        },
+        {
+          "name": "Occupancy Agent Analyze",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facility_id\":\"{{facilityId}}\",\"zone_name\":\"Engineering Bay Floor 3\",\"occupied_count\":204,\"capacity\":220,\"temperature_c\":24.1,\"humidity_pct\":51.0,\"light_lux\":470.0,\"co2_ppm\":1190.0,\"hour_of_day\":14,\"day_of_week\":2,\"is_weekend\":false}"
+            },
+            "url": "{{mlUrl}}/occupancy/analyze"
+          }
+        },
+        {
+          "name": "Security Agent Analyze",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facility_id\":\"{{facilityId}}\",\"zone_name\":\"Server Hall A\",\"zone_sensitivity\":5,\"hour_of_day\":2,\"day_of_week\":2,\"is_after_hours\":true,\"failed_attempts_15m\":4,\"door_held_seconds\":38.0,\"door_forced\":true,\"events_last_hour\":20}"
+            },
+            "url": "{{mlUrl}}/security/analyze"
+          }
+        },
+        {
+          "name": "Cost Optimization Agent Analyze",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facility_id\":\"{{facilityId}}\",\"zone_code_id\":1,\"day_of_week\":2,\"is_weekend\":false,\"occupancy_rate_pct\":18.0,\"tariff_tier\":\"ON_PEAK\",\"tariff_rate_usd_kwh\":0.22,\"electricity_kwh\":3100.0,\"water_m3\":85.0,\"actual_total_cost_usd\":2150.0,\"budget_threshold_usd\":1800.0}"
+            },
+            "url": "{{mlUrl}}/cost/analyze"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Central Orchestration, Alerts & Reporting",
+      "item": [
+        {
+          "name": "Run 5-Agent Intelligence Orchestration",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Orchestration 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.expect(d.facilityHealthScore).to.be.within(0, 100);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/intelligence/orchestrate?facilityId={{facilityId}}"
+          }
+        },
+        {
+          "name": "Create, Acknowledge & Resolve Alert",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Alert created 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('createdAlertId', pm.response.json().data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"facilityId\":\"{{facilityId}}\",\"assetId\":\"{{assetId}}\",\"sourceAgent\":\"SECURITY\",\"severity\":\"HIGH\",\"title\":\"Postman Verification Alert\",\"message\":\"E2E alert verification\"}"
+            },
+            "url": "{{backendUrl}}/alerts"
+          }
+        },
+        {
+          "name": "Executive Intelligence Report JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Report JSON 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().data.reportType).to.eql('INTELLIGENCE');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/reports/domain?reportType=INTELLIGENCE&facilityId={{facilityId}}"
+          }
+        },
+        {
+          "name": "Export Energy CSV Report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('CSV Export 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/reports/export/csv?reportType=ENERGY"
+          }
+        },
+        {
+          "name": "Export Intelligence PDF Report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('PDF Export 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf');",
+                  "pm.expect(pm.response.text()).to.include('%PDF-1.4');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{backendUrl}}/reports/export/pdf?reportType=INTELLIGENCE"
+          }
+        }
+      ]
+    }
+  ]
+}

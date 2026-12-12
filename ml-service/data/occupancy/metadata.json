@@ -1,0 +1,91 @@
+{
+  "agent": "occupancy",
+  "source_name": "Occupancy Detection (UCI ID 357)",
+  "source_url": "https://archive.ics.uci.edu/dataset/357/occupancy+detection",
+  "download_url": "https://archive.ics.uci.edu/static/public/357/data.csv",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)",
+  "download_status": "SUCCESS",
+  "raw_file": "occupancy\\raw\\occupancy_detection_raw.csv",
+  "cleaned_file": "occupancy\\cleaned\\occupancy_cleaned.csv",
+  "raw_shape": [
+    20562,
+    8
+  ],
+  "raw_dtypes": {
+    "id": "str",
+    "date": "str",
+    "Temperature": "str",
+    "Humidity": "str",
+    "Light": "str",
+    "CO2": "str",
+    "HumidityRatio": "str",
+    "Occupancy": "float64"
+  },
+  "raw_issues": {
+    "nan_per_column": {
+      "id": 0,
+      "date": 0,
+      "Temperature": 0,
+      "Humidity": 0,
+      "Light": 0,
+      "CO2": 0,
+      "HumidityRatio": 0,
+      "Occupancy": 2
+    },
+    "exact_duplicate_rows": 1,
+    "malformed_embedded_header_rows_removed": 2,
+    "duplicate_timestamps_removed": 0,
+    "type_issues": "All numeric columns parsed as str/object due to 2 embedded CSV header rows at indices 8143 and 10809.",
+    "ordering_issue": "Raw concatenated file was NOT chronologically ordered (Feb 4-10, then Feb 2-4, then Feb 11-18). Sorted chronologically before splitting.",
+    "identifier_removed": "Dropped raw 'id' column (resets across sub-files and leaks split membership)."
+  },
+  "cleaned_shape": [
+    20560,
+    11
+  ],
+  "class_distribution": {
+    "0": 15810,
+    "1": 4750
+  },
+  "time_range": [
+    "2015-02-02 14:19:00",
+    "2015-02-18 09:19:00"
+  ],
+  "split_strategy": "Chronological 70/15/15 split AFTER sorting timestamps.",
+  "splits": {
+    "train_rows": 14391,
+    "val_rows": 3085,
+    "test_rows": 3084,
+    "train_range": [
+      "2015-02-02 14:19:00",
+      "2015-02-14 02:30:00"
+    ],
+    "val_range": [
+      "2015-02-14 02:31:00",
+      "2015-02-16 05:55:00"
+    ],
+    "test_range": [
+      "2015-02-16 05:55:59",
+      "2015-02-18 09:19:00"
+    ]
+  },
+  "leakage_prevention": [
+    "Sorted chronologically before splitting so Feb 2-4 test rows do not appear after Feb 4-10 training rows.",
+    "Chronological split avoids random 1-minute sample leakage where adjacent minutes share identical labels.",
+    "Dropped raw 'id' column that reset between UCI's concatenated training/test splits."
+  ],
+  "domain_suitability": "STRONG FIT FOR BINARY OCCUPANCY DETECTION: Direct indoor office environmental sensors (CO2, Light, Temp, Humidity) measuring room occupancy. Note: provides binary occupied/unoccupied labels rather than exact headcount.",
+  "columns": {
+    "timestamp": "Chronologically sorted 1-minute timestamp.",
+    "temperature_c": "Indoor room temperature (\u00b0C).",
+    "humidity_pct": "Relative humidity (%).",
+    "light_lux": "Ambient illuminance (Lux).",
+    "co2_ppm": "Indoor CO2 concentration (ppm).",
+    "humidity_ratio": "Derived humidity ratio (kg water vapor / kg dry air).",
+    "hour_of_day": "Hour of day (0-23).",
+    "day_of_week": "Day of week (0=Monday .. 6=Sunday).",
+    "is_weekend": "Binary indicator (1 for Saturday/Sunday, else 0).",
+    "occupied": "Target binary label (1 = occupied, 0 = unoccupied).",
+    "data_origin": "Provenance tag (UCI_PUBLIC_OCCUPANCY)."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "agent": "security",
+  "source_name": "Synthetic Facility Access-Control Event Dataset (Generated)",
+  "source_url": "N/A (Synthetically generated in-repo via prepare_datasets.py)",
+  "license": "Project-owned synthetic dataset (MIT / internal project use)",
+  "download_status": "SYNTHETIC_GENERATED",
+  "raw_file": "security\\raw\\security_access_events_synthetic_raw.csv",
+  "cleaned_file": "security\\cleaned\\security_access_events_cleaned.csv",
+  "raw_shape": [
+    12000,
+    15
+  ],
+  "raw_issues": {
+    "nan_per_column": {
+      "event_id": 0,
+      "event_timestamp": 0,
+      "zone_code": 0,
+      "zone_sensitivity": 0,
+      "badge_id": 0,
+      "event_type": 0,
+      "hour_of_day": 0,
+      "day_of_week": 0,
+      "is_after_hours": 0,
+      "failed_attempts_15m": 0,
+      "door_held_seconds": 0,
+      "door_forced": 0,
+      "events_last_hour": 0,
+      "is_anomaly_label": 0,
+      "data_origin": 0
+    },
+    "exact_duplicate_rows": 0,
+    "identifier_removed": "Dropped event_id from cleaned/splits to prevent ID leakage."
+  },
+  "cleaned_shape": [
+    12000,
+    16
+  ],
+  "class_distribution": {
+    "0": 10773,
+    "1": 1227
+  },
+  "time_range": [
+    "2026-01-01 00:05:06+00:00",
+    "2026-02-28 05:50:39+00:00"
+  ],
+  "split_strategy": "Chronological 70/15/15 split by event_timestamp.",
+  "splits": {
+    "train_rows": 8400,
+    "val_rows": 1800,
+    "test_rows": 1800
+  },
+  "leakage_prevention": [
+    "Chronological split preserves realistic temporal shift.",
+    "is_anomaly_label reserved strictly for evaluation/supervised baseline; unsupervised detectors must drop is_anomaly_label during fit.",
+    "badge_id and event_id excluded from numeric feature vectors."
+  ],
+  "domain_suitability": "SYNTHETIC DOMAIN-MATCHED: Explicitly labelled synthetic access-control events simulating badge reads, after-hours sensitive zone access, repeated badge failures, and forced/held doors.",
+  "columns": {
+    "event_timestamp": "UTC event timestamp (chronologically ordered).",
+    "zone_code": "Facility zone identifier (ZONE-LOBBY, ZONE-ENG-BAY, ZONE-HVAC-PLANT, ZONE-DATA-CENTER).",
+    "zone_code_id": "Integer encoding of zone_code (0-3).",
+    "zone_sensitivity": "Security sensitivity tier (1=Public .. 5=Restricted Data Center).",
+    "badge_id": "Employee badge identifier or UNKNOWN for unbadged forced entry.",
+    "event_type": "Access event category (ENTRY_GRANTED, ENTRY_DENIED, DOOR_HELD_OPEN, DOOR_FORCED).",
+    "event_type_id": "Integer encoding of event_type (0-3).",
+    "hour_of_day": "UTC hour (0-23).",
+    "day_of_week": "Day of week (0-6).",
+    "is_after_hours": "Binary indicator for outside normal 07:00-19:00 weekday hours.",
+    "failed_attempts_15m": "Count of failed badge attempts in trailing 15 minutes.",
+    "door_held_seconds": "Duration door remained open (seconds).",
+    "door_forced": "Binary indicator for forced door alarm.",
+    "events_last_hour": "Zone access event count over trailing hour.",
+    "is_anomaly_label": "Synthetic ground-truth anomaly label (for validation/test evaluation only; not exposed to unsupervised IsolationForest fit).",
+    "data_origin": "Explicit synthetic provenance label (SYNTHETIC_GENERATED)."
+  }
+}

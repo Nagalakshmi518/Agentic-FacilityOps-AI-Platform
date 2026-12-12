@@ -1,0 +1,139 @@
+{
+  "agent": "MAINTENANCE_AGENT",
+  "trained_at": "2026-12-12T01:26:08.309435+00:00",
+  "dataset_source": "AI4I 2020 Predictive Maintenance Dataset (UCI ID 601) \u2014 stratified train/val/test splits",
+  "class_imbalance_handling": "Balanced class weights (class_weight='balanced'/'balanced_subsample') + validation F1 threshold tuning; 0% leakage columns included.",
+  "selected_model": "hist_gradient_boosting_balanced",
+  "selected_threshold": 0.775,
+  "train_samples": 7000,
+  "val_samples": 1500,
+  "test_samples": 1500,
+  "positive_failure_rate": 0.0339,
+  "model_comparison": {
+    "dummy_majority": {
+      "decision_threshold": 0.5,
+      "validation": {
+        "accuracy": 0.966,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.034,
+        "confusion_matrix": {
+          "tn": 1449,
+          "fp": 0,
+          "fn": 51,
+          "tp": 0
+        }
+      },
+      "test": {
+        "accuracy": 0.966,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.034,
+        "confusion_matrix": {
+          "tn": 1449,
+          "fp": 0,
+          "fn": 51,
+          "tp": 0
+        }
+      }
+    },
+    "logistic_regression_balanced": {
+      "decision_threshold": 0.85,
+      "validation": {
+        "accuracy": 0.9553,
+        "precision": 0.375,
+        "recall": 0.4706,
+        "f1": 0.4174,
+        "roc_auc": 0.9074,
+        "pr_auc": 0.3908,
+        "confusion_matrix": {
+          "tn": 1409,
+          "fp": 40,
+          "fn": 27,
+          "tp": 24
+        }
+      },
+      "test": {
+        "accuracy": 0.9593,
+        "precision": 0.4265,
+        "recall": 0.5686,
+        "f1": 0.4874,
+        "roc_auc": 0.9289,
+        "pr_auc": 0.4851,
+        "confusion_matrix": {
+          "tn": 1410,
+          "fp": 39,
+          "fn": 22,
+          "tp": 29
+        }
+      }
+    },
+    "random_forest_balanced": {
+      "decision_threshold": 0.375,
+      "validation": {
+        "accuracy": 0.9873,
+        "precision": 0.8077,
+        "recall": 0.8235,
+        "f1": 0.8155,
+        "roc_auc": 0.9768,
+        "pr_auc": 0.839,
+        "confusion_matrix": {
+          "tn": 1439,
+          "fp": 10,
+          "fn": 9,
+          "tp": 42
+        }
+      },
+      "test": {
+        "accuracy": 0.9873,
+        "precision": 0.7963,
+        "recall": 0.8431,
+        "f1": 0.819,
+        "roc_auc": 0.9778,
+        "pr_auc": 0.8808,
+        "confusion_matrix": {
+          "tn": 1438,
+          "fp": 11,
+          "fn": 8,
+          "tp": 43
+        }
+      }
+    },
+    "hist_gradient_boosting_balanced": {
+      "decision_threshold": 0.775,
+      "validation": {
+        "accuracy": 0.9907,
+        "precision": 0.8936,
+        "recall": 0.8235,
+        "f1": 0.8571,
+        "roc_auc": 0.9863,
+        "pr_auc": 0.9053,
+        "confusion_matrix": {
+          "tn": 1444,
+          "fp": 5,
+          "fn": 9,
+          "tp": 42
+        }
+      },
+      "test": {
+        "accuracy": 0.9907,
+        "precision": 0.9111,
+        "recall": 0.8039,
+        "f1": 0.8542,
+        "roc_auc": 0.9806,
+        "pr_auc": 0.8841,
+        "confusion_matrix": {
+          "tn": 1445,
+          "fp": 4,
+          "fn": 10,
+          "tp": 41
+        }
+      }
+    }
+  },
+  "disclaimer": "Failure-risk probability is a statistical estimate learned from AI4I 2020 parameters and does not guarantee actual equipment failure."
+}

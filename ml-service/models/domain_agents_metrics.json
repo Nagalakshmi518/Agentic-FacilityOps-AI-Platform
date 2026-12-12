@@ -1,0 +1,20 @@
+{
+  "trained_at": "2026-12-12T01:32:48.968187+00:00",
+  "occupancy": {
+    "dataset": "UCI Occupancy Detection (ID 357)",
+    "test_accuracy": 0.9938,
+    "test_f1": 0.9914
+  },
+  "security": {
+    "dataset": "Synthetic Facility Access Control",
+    "test_accuracy": 0.945,
+    "test_precision": 0.6791,
+    "test_recall": 0.7651,
+    "test_f1": 0.7195
+  },
+  "cost": {
+    "dataset": "Synthetic Facility OPEX",
+    "test_mae_usd": 111.69,
+    "test_r2": 0.5857
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "agent": "cost",
+  "source_name": "Synthetic Facility Operational Expenditure Dataset (Generated)",
+  "source_url": "N/A (Synthetically generated in-repo via prepare_datasets.py)",
+  "license": "Project-owned synthetic dataset (MIT / internal project use)",
+  "download_status": "SYNTHETIC_GENERATED",
+  "raw_file": "cost\\raw\\facility_opex_synthetic_raw.csv",
+  "cleaned_file": "cost\\cleaned\\facility_opex_cleaned.csv",
+  "raw_shape": [
+    1460,
+    16
+  ],
+  "raw_issues": {
+    "nan_per_column": {
+      "record_date": 0,
+      "zone_code": 0,
+      "day_of_week": 0,
+      "is_weekend": 0,
+      "occupancy_rate_pct": 0,
+      "tariff_tier": 0,
+      "tariff_rate_usd_kwh": 0,
+      "electricity_kwh": 0,
+      "electricity_cost_usd": 0,
+      "water_m3": 0,
+      "water_cost_usd": 0,
+      "maintenance_cost_usd": 0,
+      "security_staffing_cost_usd": 0,
+      "other_opex_usd": 0,
+      "total_opex_usd": 0,
+      "data_origin": 0
+    },
+    "exact_duplicate_rows": 0
+  },
+  "cleaned_shape": [
+    1460,
+    18
+  ],
+  "time_range": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "split_strategy": "Date-grouped chronological 70/15/15 split so all zones on a given day stay in the same split.",
+  "splits": {
+    "train_rows": 1020,
+    "val_rows": 220,
+    "test_rows": 220
+  },
+  "leakage_prevention": [
+    "Date-grouped chronological split ensures zones on the same date are never split across train and test.",
+    "Note for future modeling: when predicting total_opex_usd, exclude component cost columns (electricity_cost_usd, water_cost_usd, etc.) or predict individual components separately to avoid trivial sum leakage."
+  ],
+  "domain_suitability": "SYNTHETIC DOMAIN-MATCHED: Explicitly labelled synthetic daily electricity, water, maintenance, security staffing, and miscellaneous OPEX records aligned with facility zone topology.",
+  "columns": {
+    "record_date": "Calendar date (YYYY-MM-DD).",
+    "zone_code": "Facility zone identifier.",
+    "zone_code_id": "Integer encoding of zone_code (0-3).",
+    "day_of_week": "Day of week (0-6).",
+    "is_weekend": "Binary weekend indicator.",
+    "occupancy_rate_pct": "Daily average zone occupancy percentage (0-100).",
+    "tariff_tier": "Utility Time-of-Use tier (OFF_PEAK, MID_PEAK, ON_PEAK).",
+    "tariff_tier_id": "Integer encoding of tariff_tier (0-2).",
+    "tariff_rate_usd_kwh": "Applied electricity rate ($/kWh).",
+    "electricity_kwh": "Daily electricity consumption (kWh).",
+    "electricity_cost_usd": "Daily electricity expenditure (USD).",
+    "water_m3": "Daily water usage (cubic meters).",
+    "water_cost_usd": "Daily water expenditure (USD).",
+    "maintenance_cost_usd": "Daily preventive/corrective maintenance expenditure (USD).",
+    "security_staffing_cost_usd": "Daily physical security & monitoring staffing cost (USD).",
+    "other_opex_usd": "Daily miscellaneous facility operational expenses (USD).",
+    "total_opex_usd": "Target/summary total daily expenditure = sum of all 5 cost components (USD).",
+    "data_origin": "Explicit synthetic provenance label (SYNTHETIC_GENERATED)."
+  }
+}

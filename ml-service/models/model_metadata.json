@@ -1,0 +1,55 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-12T00:11:00.566911+00:00",
+  "models": {
+    "energy": {
+      "algorithm": "RandomForestRegressor + IsolationForest",
+      "dataset_source": "synthetic_ashrae_benchmark",
+      "samples_train": 2400,
+      "samples_test": 600,
+      "metrics": {
+        "mae_kwh": 1.865,
+        "rmse_kwh": 2.5005,
+        "r2": 0.9954
+      }
+    },
+    "maintenance": {
+      "algorithm": "RandomForestClassifier + GradientBoostingRegressor",
+      "dataset_source": "synthetic_ai4i_benchmark",
+      "samples_train": 2400,
+      "samples_test": 600,
+      "metrics": {
+        "failure_f1": 0.8309,
+        "failure_roc_auc": 0.9061,
+        "rul_mae_hours": 142.06
+      }
+    },
+    "occupancy": {
+      "algorithm": "GradientBoostingClassifier + RandomForestRegressor",
+      "dataset_source": "synthetic_uci_occupancy_benchmark",
+      "samples_train": 2400,
+      "samples_test": 600,
+      "metrics": {
+        "occupied_accuracy": 1.0,
+        "occupied_f1": 1.0,
+        "count_mae": 1.55
+      }
+    },
+    "security": {
+      "algorithm": "StandardScaler + IsolationForest",
+      "dataset_source": "synthetic_access_control_benchmark",
+      "samples_fit_normal": 2300,
+      "samples_evaluated": 2500,
+      "metrics": {
+        "anomaly_f1": 0.7767
+      }
+    },
+    "cost_optimization": {
+      "algorithm": "TOU Tariff & Multi-Agent Load-Shifting Optimizer",
+      "dataset_source": "energy_model + tou_tariff_schedule",
+      "metrics": {
+        "deterministic_policy_engine": true
+      }
+    }
+  }
+}

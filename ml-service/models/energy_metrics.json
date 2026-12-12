@@ -1,0 +1,73 @@
+{
+  "agent": "ENERGY_AGENT",
+  "trained_at": "2026-12-12T01:12:47.994752+00:00",
+  "dataset_source": "UCI Individual Household Electric Power Consumption (ID 235) \u2014 train/val/test splits",
+  "forecasting": {
+    "model_algorithm": "Pipeline(SimpleImputer -> StandardScaler -> HistGradientBoostingRegressor)",
+    "baseline_algorithm": "Persistence (lag_1h_kwh)",
+    "features": [
+      "hour_of_day",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "lag_1h_kwh",
+      "lag_24h_kwh",
+      "rolling_3h_mean_kwh"
+    ],
+    "train_samples": 23885,
+    "val_samples": 5100,
+    "test_samples": 5100,
+    "validation": {
+      "model_mae_kwh": 0.3764,
+      "model_rmse_kwh": 0.5418,
+      "model_r2": 0.6308,
+      "baseline_mae_kwh": 0.4674,
+      "baseline_r2": 0.3915
+    },
+    "test": {
+      "model_mae_kwh": 0.3255,
+      "model_rmse_kwh": 0.4677,
+      "model_r2": 0.566,
+      "baseline_mae_kwh": 0.3862,
+      "baseline_rmse_kwh": 0.5845,
+      "baseline_r2": 0.322
+    }
+  },
+  "anomaly_detection": {
+    "model_algorithm": "Pipeline(SimpleImputer -> StandardScaler -> IsolationForest)",
+    "features": [
+      "active_energy_kwh",
+      "reactive_power_kvar",
+      "avg_voltage_v",
+      "sub_metering_3_wh",
+      "hour_of_day",
+      "lag_1h_kwh",
+      "rolling_3h_mean_kwh",
+      "residual_vs_rolling_3h",
+      "ratio_vs_rolling_3h"
+    ],
+    "selected_contamination": 0.03,
+    "target_accuracy": 0.85,
+    "target_achieved": true,
+    "evaluation_note": "UCI ID 235 has no native anomaly labels; evaluated on held-out test.csv with 15% labelled synthetic wastage/fault injections saved at ml-service/data/energy/splits/energy_anomaly_eval_test.csv.",
+    "validation": {
+      "accuracy": 0.9665,
+      "precision": 0.864,
+      "recall": 0.9216,
+      "f1": 0.8918
+    },
+    "test": {
+      "samples": 5100,
+      "accuracy": 0.9778,
+      "precision": 0.9515,
+      "recall": 0.898,
+      "f1": 0.924,
+      "confusion_matrix": {
+        "tn": 4300,
+        "fp": 35,
+        "fn": 78,
+        "tp": 687
+      }
+    }
+  }
+}
